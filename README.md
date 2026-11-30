@@ -59,6 +59,8 @@ et vous demande de relancer Claude Code dedans.
 
 Quand une spec à valider vous pose des questions, Claude vous les montre avec notre recommandation et vous
 propose d'y répondre une par une. Valider la spec sans répondre, c'est accepter nos recommandations.
+Quand vous avez fini de commenter une spec, dites-le à Claude : il demande une nouvelle version
+(« À reprendre »).
 
 Quand Claude vous propose des choix, un bouton par choix envoie directement votre réponse. Une fois un
 élément traité, il passe tout seul au suivant de ce qui vous attend.

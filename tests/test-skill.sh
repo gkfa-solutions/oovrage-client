@@ -21,6 +21,8 @@ for mot in ".oovrage-client.json" "accueil" "l'argument \`projet\`" "/mcp" "Writ
   "mes_projets" "Ne demande jamais le nom court" \
   "Envoyer un fichier" "preparer_envoi" "\`TAC-n\`" \
   "spec_en_brouillon" "\`brouillon\`" "question_close" "\`statut: \"rendue\"\`" \
+  "demander_reprise" "version_a_reprendre" "pas_en_validation" "un commentaire seul ne lance pas de nouvelle version" \
+  "Chaque élément par son code puis son titre (« BLO-3 · … »)" "jamais un identifiant comme \`PROPOSITION_VAG-1\`" "chacune par son code puis son" \
   "curl -sS -o /dev/null -w '%{http_code}' -F 'fichier=@<chemin absolu>' '<adresse>'" "curl.exe -sS -o NUL -w '%{http_code}' -F 'fichier=@<chemin absolu>' '<adresse>'" "https://app.oovrage.fr/api/envois/<jeton>" "\`201\`" "jusqu'à 1 Go" "Au-delà d'1 Go" "N'utilise le shell que pour la commande d'envoi (point 7)"; do
   if grep -qF -- "$mot" "$S" 2>/dev/null; then ok "skill mentionne $mot"; else ko "skill mentionne $mot"; fi
 done
@@ -29,9 +31,14 @@ for vieux in "Vouvoie" "Montrez-moi" "Tapez" "Cliquez"; do
   if grep -qF -- "$vieux" "$S" 2>/dev/null; then ko "tutoiement : plus de $vieux"; else ok "tutoiement : plus de $vieux"; fi
 done
 if grep -qwi -- "vous" "$S" 2>/dev/null; then ko "tutoiement : plus de vous" "$(grep -nwi -- vous "$S")"; else ok "tutoiement : plus de vous"; fi
-for vieux in "plugin:oovrage-client:correspondant" "N'utilise jamais le shell" "cahiers_chez_le_testeur" "salon"; do
+for vieux in "plugin:oovrage-client:correspondant" "N'utilise jamais le shell" "cahiers_chez_le_testeur" "salon" "intègre à la version suivante"; do
   if grep -qF -- "$vieux" "$S" "$RACINE/README.md" "$RACINE/SPEC.md" 2>/dev/null; then ko "plus de $vieux"; else ok "plus de $vieux"; fi
 done
+# Code avant le titre : plus aucun élément nommé par son titre seul.
+if grep -qF "jamais d'identifiant nu" "$S" 2>/dev/null \
+   || tr '\n' ' ' < "$S" | grep -qE 'chacune par son +titre'; then
+  ko "code avant le titre" "un élément encore nommé par son titre seul"
+else ok "code avant le titre"; fi
 if grep -qF "le reste de la" "$S" 2>/dev/null; then ko "choix hors accueil" "« le reste de la conversation est en texte » contredit les boutons"; else ok "choix hors accueil"; fi
 for mot in "passent toujours par des boutons" "sans recopier la" "ToolSearch" "seulement en terminal" "Clique pour confirmer"; do
   if grep -qF -- "$mot" "$S" 2>/dev/null; then ok "choix en boutons : $mot"; else ko "choix en boutons : $mot"; fi
@@ -50,7 +57,7 @@ done
 
 R="$RACINE/README.md"
 ORG="$(git -C "$RACINE" remote get-url origin 2>/dev/null | sed -n 's#.*github\.com[:/]\([^/]*\)/.*#\1#p')"
-for mot in "/plugin marketplace add $ORG/oovrage-client" "/plugin install oovrage-client@oovrage-client" "/oovrage-client:correspondant" "/mcp" "Valider la spec sans répondre" "refuse d'y travailler" \
+for mot in "/plugin marketplace add $ORG/oovrage-client" "/plugin install oovrage-client@oovrage-client" "/oovrage-client:correspondant" "/mcp" "Valider la spec sans répondre" "refuse d'y travailler" "À reprendre" \
   "## Mettre à jour" "claude plugin update oovrage-client@oovrage-client" "/reload-plugins" "Marketplace auto-update"; do
   if grep -qF -- "$mot" "$R" 2>/dev/null; then ok "README mentionne $mot"; else ko "README mentionne $mot"; fi
 done
