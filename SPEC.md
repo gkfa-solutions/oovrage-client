@@ -210,6 +210,28 @@ ceux d'aujourd'hui : rien ne change dans les droits.
     la refuse `spec_en_brouillon` ; une réponse à ses questions est refusée `question_close` ; `commenter`
     sans `question` passe. Le skill le dit et propose `commenter`.
 
+12. **Contrat du 2026-11-30 (Oovrage 1.5.0)** :
+    - **« À reprendre »** : outil nouveau `demander_reprise` (`cible`, `note?` facultative, plus
+      `version_client` comme tout outil), ouvert avec le geste `valider` de l'instance. La personne a fini de
+      commenter une spec « à valider » ou aux questions ouvertes, ou des maquettes à part « à valider », et
+      demande une nouvelle version, qui embarquera toutes ses remarques. Un seul « à reprendre » ferme la
+      version pour tous. Réponse `{ ok, evenement, apres_decision }` comme les autres gestes. Refus :
+      `role_non_designe`, `validation_interdite_metier` (spec « à valider »), `valider_avec_la_spec`
+      (maquettes liées à la spec : on le demande sur la spec), `pas_en_validation` (hors validation : un
+      retour se donne par `commenter`). `valider` refuse en plus `version_a_reprendre` (une nouvelle version a
+      déjà été demandée : celle-ci ne se valide plus) ; `voter` refuse `vote_refuse_en_validation` sur une
+      spec ou des maquettes en validation. La description de `commenter` dit que, sur une spec ou des
+      maquettes en validation, un commentaire seul ne lance pas de nouvelle version (`demander_reprise` le
+      fait), et que sous un brouillon le commentaire attend la version suivante. Le skill (point 9.4)
+      demande à la personne si elle a fini avant de proposer `demander_reprise`.
+    - **Code avant le titre** : le Correspondant nomme chaque élément par son code puis son titre
+      (« BLO-3 · … »), pour les seuls codes `BLO`, `BES`, `DEF`, `CAN`, `TAC`, `DEC`, `MAQ` et `VAG` ; les
+      vagues s'appellent `VAG-n`. Une spec, une proposition, un cahier ou un cas se nomme par son titre seul,
+      jamais par un identifiant comme `PROPOSITION_VAG-1`. La conduite servie par `accueil` le dit ; le skill
+      l'applique au visuel d'accueil (point 5).
+    - Version exigée : la plateforme exige la version qui porte cette reprise dès qu'elle est publiée
+      (point 10) ; un plugin plus ancien reçoit `plugin_a_mettre_a_jour`.
+
 ## Compatibilité avec le plugin `oovrage`
 
 - Plugin à part, sans dépendance au plugin `oovrage` ; son code vit dans ce dépôt (`oovrage-client`). Pour la marketplace : soit
