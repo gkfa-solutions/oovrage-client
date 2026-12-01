@@ -49,7 +49,8 @@ travaille dans un dossier par projet ; un fichier de config dans ce dossier dit 
     les rend (`questions`, `questions_note`). Le Correspondant annonce ce nombre, montre chaque question avec notre
     recommandation, propose d'y répondre une par une par `commenter` avec `question` = son numéro (après
     l'accord de la personne, comme tout geste), et dit que valider sans répondre accepte nos
-    recommandations. Une réponse qui s'écarte de la recommandation fait réécrire la spec, republiée à
+    recommandations. Quand la personne répond comme la recommandation (elle l'accepte, sans rien y ajouter,
+    retirer ni conditionner), `commenter` avec `question` et `recommandation: true`. Une réponse qui s'écarte de la recommandation fait réécrire la spec, republiée à
     valider.
   - **Trancher ou commenter (2026-11-19)** : sous chaque question (spec, proposition de vague, décision
     DEC-n), une réponse est retenue, proposée ou défaite. `lire` rend pour chaque question `reponse`
@@ -231,6 +232,14 @@ ceux d'aujourd'hui : rien ne change dans les droits.
       l'applique au visuel d'accueil (point 5).
     - Version exigée : la plateforme exige la version qui porte cette reprise dès qu'elle est publiée
       (point 10) ; un plugin plus ancien reçoit `plugin_a_mettre_a_jour`.
+
+13. **Contrat du 2026-12-01 (Oovrage 1.7.0)** : `commenter` gagne l'argument facultatif `recommandation`
+    (booléen, avec `question` seulement). La réponse porte alors `recommandation: true`, retenue ou proposée
+    selon le droit de trancher de la personne, comme le bouton « Accepter la recommandation » à l'écran ; une
+    réponse proposée qui la porte n'attend personne sous une spec ou une proposition de vague (elle ne bloque
+    pas `valider`), et le pilote peut valider seul une spec dont chaque question a une telle réponse. Sans
+    `question`, l'argument ne marque rien. Le skill (point 9.5) passe l'argument quand la personne accepte la
+    recommandation telle quelle. Version exigée dès la publication (point 10).
 
 ## Compatibilité avec le plugin `oovrage`
 
