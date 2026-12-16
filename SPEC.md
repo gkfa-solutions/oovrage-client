@@ -159,9 +159,7 @@ ceux d'aujourd'hui : rien ne change dans les droits.
    `page?`, `images?`, `suite?` : lit une pièce ou un document, sans `fichier` liste les documents),
    `ranger_demande` (`demande`, `action` : `archiver` | `traiter` | `rouvrir` | `partager`, `emails?`),
    `defaire_reponse` (voir plus haut). Outils changés : `lire` rend `pieces` (commentaires, réponses) et
-   `documents` (demande) ; `mes_preferences` règle aussi `notifications`, le canal personnel de la
-   personne pour tous ses projets (`defaut`, `email`, `discord` ou `aucun` ; le Correspondant lit
-   valeurs et libellés dans la description de l'outil) ; `reunions` rend aussi `passees` et leur `compte_rendu`
+   `documents` (demande) ; `mes_preferences` : voir le contrat 14 ; `reunions` rend aussi `passees` et leur `compte_rendu`
    publié ; `recettes` rend `vagues` (état et plan) ; `deposer` et `completer_depot` ne prennent plus de
    fichier. `deposer` accepte la nature `idea` (section `idee` obligatoire, `apport` facultative) ; la
    relève « En attente d'un bloc » (`attente_bloc`) peut paraître dans les dépôts rendus. `lire`,
@@ -184,10 +182,9 @@ ceux d'aujourd'hui : rien ne change dans les droits.
    seulement pour un assigné qui peut la clore. Un fichier qui répond à une tâche confiée à la personne se
    joint à sa `TAC-n` (`preparer_envoi`, `cible`).
 
-9. **Contrat du 2026-11-27 (Oovrage 1.4.0, téléphone)** : `mes_preferences` connaît la valeur `appli` du canal
-   personnel (`notifications.canal` : `defaut`, `email`, `discord`, `appli`, `aucun`) et la refuse toujours
-   (detail `notifications_appli_sur_l_appareil`) : la notification sur les appareils se choisit sur l'appareil,
-   depuis « Mes notifications ». Le skill n'en change pas.
+9. **Contrat du 2026-11-27 (Oovrage 1.4.0, téléphone)** : `mes_preferences` : voir le contrat 14. La
+   notification sur les appareils se choisit sur l'appareil, depuis « Mes notifications ». Le skill n'en
+   change pas.
 
 10. **Plugin à jour (Oovrage 1.4.0)** : le skill écrit sa version en toutes lettres (« Version du plugin :
     x.y.z », égale à `.claude-plugin/plugin.json`, vérifié par `tests/test-skill.sh`) et la passe dans
@@ -240,6 +237,25 @@ ceux d'aujourd'hui : rien ne change dans les droits.
     pas `valider`), et le pilote peut valider seul une spec dont chaque question a une telle réponse. Sans
     `question`, l'argument ne marque rien. Le skill (point 9.5) passe l'argument quand la personne accepte la
     recommandation telle quelle. Version exigée dès la publication (point 10).
+
+14. **Contrat du 2026-12-15 (Oovrage 1.21.0, notifications À faire / Pour info)** : `mes_preferences` règle
+    « Mes notifications », valable pour tous les projets de la personne. Arguments, tous facultatifs (sans
+    argument : lecture) : `a_faire` et `pour_info`, la liste des canaux cochés pour la catégorie parmi `email`
+    et `discord` (`[]` décoche tout) ; `discord_user_id`, 17 à 20 chiffres, ou `null` pour l'effacer.
+    Réponse : `{ a_faire: { categorie, email, discord, appareils }, pour_info: { … }, discord_user_id, portee,
+    notes, modifie }` (`appareils` se coche sur l'appareil, depuis « Mes notifications », et n'est jamais
+    changé par l'outil). Refus : l'ancienne forme (`notifications`, `inscrit`, `canaux`, `frequence`,
+    `pause_jours`, `motifs`) avec `detail: "forme_ancienne:<clés>"` et la forme attendue dans le message,
+    rien n'est changé ; Discord coché sans identifiant connu, `detail: "discord_requis"`. Une mention arrive
+    toujours ; un À faire dont aucun canal coché ne part arrive par e-mail. Le skill n'appelle pas
+    `mes_preferences` avec `notifications` : le Correspondant lit les arguments dans la description de
+    l'outil.
+
+15. **Contrat du 2026-12-15 (Oovrage 1.21.0, fichiers fournis d'un cahier)** : sur un cahier de test
+    (`cahier_test`) ou un cas (`cahier_cas`), `lire` rend aussi `pieces` : `[{ fichier, nom, type, taille }]`,
+    les fichiers fournis du cas puis ceux de son cahier. Chaque `fichier` se lit par `lire_fichier`, avec la
+    visibilité du cahier et la portée `cahiers` de l'instance. `contenu` ne porte plus `pieces`. Aucun autre
+    contrat ne change. Le skill n'en change pas : il ne décrit pas ce que `lire` rend.
 
 ## Compatibilité avec le plugin `oovrage`
 
